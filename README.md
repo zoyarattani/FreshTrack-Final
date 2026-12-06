@@ -1,5 +1,16 @@
 # FreshTrack — CIM 343 Final Project
 
+Live Website: https://freshtrack-final.onrender.com
+
+GitHub Repository: https://github.com/zoyarattani/FreshTrack-Final
+
+FreshTrack is a grocery tracking website that helps users keep track of what they have at home and when their groceries expire.
+
+Users can add groceries, view expiration dates, mark items as used or wasted, and see charts showing their grocery data.
+
+The website uses Express.js, PostgreSQL, and Chart.js.
+
+
 FreshTrack is a grocery-tracking web application. It lets you add groceries, save expiration dates, mark items as used or wasted, and see inventory visualizations. It keeps the green and cream color scheme of the earlier FreshTrack concept website.
 
 ## What works
