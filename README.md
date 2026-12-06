@@ -2,6 +2,9 @@
 
 Live Website: https://freshtrack-final.onrender.com
 
+## Final Video Presentation
+[Watch my FreshTrack presentation](https://drive.google.com/file/d/1XstS7Qhp5vr7tD30ic1WabmexgSdzwz0/view?usp=sharing)
+
 GitHub Repository: https://github.com/zoyarattani/FreshTrack-Final
 
 FreshTrack is a grocery tracking website that helps users keep track of what they have at home and when their groceries expire.
