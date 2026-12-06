@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FreshTrack helps organize groceries and track expiration dates to reduce food waste.">
+  <title>FreshTrack | My Grocery Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>FreshTrack</h1>
+      <p class="tagline">Keep track of your groceries before they expire.</p>
+      <nav aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#groceries">My Groceries</a>
+        <a href="#insights">Insights</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="dashboard" class="intro-section" aria-labelledby="dashboard-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR GROCERY OVERVIEW</p>
+          <h2 id="dashboard-heading">Your FreshTrack Dashboard</h2>
+          <p>See what you have at home and what needs to be used soon.</p>
+        </div>
+        <a class="primary-link" href="#add-grocery">+ Add Grocery</a>
+      </div>
+      <div class="stat-grid" aria-label="Grocery summary">
+        <article class="stat-card"><span>In your pantry</span><strong id="stat-total">—</strong><small>Active items</small></article>
+        <article class="stat-card"><span>Expiring soon</span><strong id="stat-soon">—</strong><small>Within the next 3 days</small></article>
+        <article class="stat-card"><span>Expired</span><strong id="stat-expired">—</strong><small>Needs your attention</small></article>
+        <article class="stat-card"><span>Items used</span><strong id="stat-used">—</strong><small>Marked as used</small></article>
+      </div>
+      <div class="notice" id="smart-note" role="status">Your grocery summary will appear here.</div>
+    </section>
+
+    <section class="workspace" id="groceries" aria-labelledby="groceries-heading">
+      <div class="section-heading"><div><p class="eyebrow">INVENTORY</p><h2 id="groceries-heading">My Groceries</h2></div></div>
+      <div class="workspace-grid">
+        <div class="panel" id="add-grocery">
+          <h3>Add a Grocery</h3>
+          <p class="muted">Save an item so you can check it later.</p>
+          <form id="grocery-form">
+            <label for="name">Grocery name</label>
+            <input id="name" name="name" type="text" maxlength="90" placeholder="e.g. Strawberries" required>
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="Produce">Produce</option><option value="Dairy">Dairy</option>
+              <option value="Meat & Seafood">Meat &amp; Seafood</option><option value="Pantry">Pantry</option>
+              <option value="Frozen">Frozen</option><option value="Bakery">Bakery</option><option value="Other">Other</option>
+            </select>
+            <div class="split-fields"><div><label for="quantity">Quantity</label><input id="quantity" type="number" name="quantity" min="1" max="1000" value="1" required></div><div><label for="expires_on">Expiration date</label><input id="expires_on" name="expires_on" type="date" required></div></div>
+            <button type="submit" id="save-button">Add to My Groceries</button>
+            <p id="form-message" class="form-message" role="status"></p>
+          </form>
+        </div>
+        <div class="panel inventory-panel">
+          <div class="panel-header"><h3>Grocery List</h3><span id="list-count" class="muted">0 items</span></div>
+          <div class="filters"><label class="sr-only" for="search">Search groceries</label><input id="search" type="search" placeholder="Search groceries..."><label class="sr-only" for="filter">Filter by status</label><select id="filter"><option value="active">Active</option><option value="all">All items</option><option value="used">Used</option><option value="wasted">Wasted</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Expires</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="grocery-table"></tbody></table></div>
+          <p class="muted table-note">Mark groceries as used or wasted. You can also delete an item.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" aria-labelledby="insights-heading">
+      <div class="section-heading"><div><p class="eyebrow">YOUR DATA</p><h2 id="insights-heading">Grocery Insights</h2><p>Visualize what is in your kitchen and what you have used.</p></div></div>
+      <div class="chart-grid">
+        <div class="panel"><h3>Groceries by Category</h3><div class="chart-wrap"><canvas id="category-chart" aria-label="Bar chart of active grocery quantities by category" role="img"></canvas></div></div>
+        <div class="panel"><h3>How You're Using Groceries</h3><div class="chart-wrap"><canvas id="outcome-chart" aria-label="Doughnut chart comparing active, used, and wasted items" role="img"></canvas></div></div>
+      </div>
+      <p class="muted chart-caption" id="insight-caption">Add groceries to see how your inventory is distributed.</p>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="section-heading"><div><p class="eyebrow">ABOUT FRESHTRACK</p><h2 id="about-heading">Waste Less Food, Stay Organized</h2></div></div>
+      <p>I came up with FreshTrack because groceries can get pushed to the back of the fridge or pantry and be forgotten. This dashboard keeps grocery names and expiration dates in one place so it's easier to decide what to use first.</p>
+      <div class="how-grid"><div><strong>1. Add groceries</strong><p>Enter a name, category, quantity, and expiration date.</p></div><div><strong>2. Check what's next</strong><p>See what is fresh, expiring soon, or already expired.</p></div><div><strong>3. Track what happens</strong><p>Mark items as used or wasted and look at the charts.</p></div></div>
+      <p class="disclaimer">Expiration dates are user-entered. FreshTrack is an organization tool, not a food-safety determination.</p>
+    </section>
+  </main>
+
+  <footer><p>Helping make grocery tracking a little easier :)</p><small>&copy; 2026 FreshTrack · CIM 343</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
